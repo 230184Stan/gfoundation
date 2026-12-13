@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Gallery from '@/components/Gallery';
 import PageHero from '@/components/PageHero';
-import { getEvents, getPrograms, getSettings } from '@/lib/data';
+import PartnerCard from '@/components/PartnerCard';
+import { getEvents, getPartners, getPrograms, getSettings } from '@/lib/data';
 import { capitalise, eventDateParts } from '@/lib/format';
 import type { EventRow } from '@/lib/types';
 
@@ -34,10 +35,11 @@ function EventCard({ event, past }: { event: EventRow; past?: boolean }) {
 }
 
 export default async function ProgramsPage() {
-  const [programs, { upcoming, past }, { partners }] = await Promise.all([
+  const [programs, { upcoming, past }, { partners }, partnerList] = await Promise.all([
     getPrograms(),
     getEvents(),
     getSettings(),
+    getPartners(),
   ]);
 
   return (
@@ -95,6 +97,11 @@ export default async function ProgramsPage() {
         <div className="container">
           <h2 className="section-title">Partnerships</h2>
           <p className="partners-text">{partners.text}</p>
+          {partnerList.length > 0 && (
+            <div className="partners-grid">
+              {partnerList.map((pt) => <PartnerCard key={pt.id} partner={pt} />)}
+            </div>
+          )}
           <div className="center">
             <Link href="/contact" className="btn btn-primary">Partner With Us</Link>
           </div>

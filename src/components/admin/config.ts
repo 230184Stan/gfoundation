@@ -126,6 +126,35 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       publishedField,
     ],
   },
+  partners: {
+    table: 'partners',
+    title: 'Partners',
+    hint: 'People and organizations we work with. They appear in the Partnerships section of the Programs page.',
+    addLabel: 'Add partner',
+    primary: 'name',
+    secondary: 'about',
+    thumb: 'logo_url',
+    imageFolder: 'partners',
+    order: [{ column: 'sort_order' }, { column: 'created_at' }],
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true, wide: true },
+      {
+        name: 'kind',
+        label: 'Type',
+        type: 'select',
+        required: true,
+        options: [
+          { value: 'organization', label: 'Organization' },
+          { value: 'individual', label: 'Person' },
+        ],
+      },
+      sortField,
+      { name: 'about', label: 'Short description (optional)', type: 'textarea', rows: 3, wide: true, help: 'e.g. how they support the Foundation.' },
+      { name: 'logo_url', label: 'Logo or photo (optional)', type: 'image', wide: true },
+      { name: 'website_url', label: 'Website link (optional)', type: 'url', wide: true, help: 'Must start with https://' },
+      publishedField,
+    ],
+  },
   team: {
     table: 'team_members',
     title: 'Team members',
@@ -203,4 +232,4 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
 ];
 
 /** Optional text fields: an empty box is stored as NULL rather than ''. */
-export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label']);
+export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label', 'about']);

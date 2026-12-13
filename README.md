@@ -57,6 +57,9 @@ Push the project to GitHub, import it in Vercel, and add the same two environmen
   banner at the top. One photo = a still banner; two or more = an automatic slideshow. Reorder, hide or
   delete photos, and choose how many seconds each slide shows. Inner-page banner wording is edited here too
   (the Home banner wording is under *Site text*). With no photos the page keeps its default banner picture.
+- **Partners** – add people or organizations you work with (name, type, short description, logo or photo,
+  website link). They appear as cards in the Partnerships section of the Programs page. Run
+  `supabase/partners.sql` once to create the table if your database was set up earlier.
 - **Home cards / Programs / Events / News / Team** – add, edit, delete, and hide items
   (untick *Visible on the website* to hide without deleting). Use the *Order* number to rearrange.
 - **Events** move from *Upcoming* to *Past* automatically once their date passes.

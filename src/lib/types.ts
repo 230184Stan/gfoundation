@@ -121,3 +121,14 @@ export type BannerImage = {
   sort_order: number;
   is_published: boolean;
 };
+
+export type Partner = {
+  id: string;
+  name: string;
+  kind: 'organization' | 'individual';
+  about: string | null;
+  logo_url: string | null;
+  website_url: string | null;
+  sort_order: number;
+  is_published: boolean;
+};
