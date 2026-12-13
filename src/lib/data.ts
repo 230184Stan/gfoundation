@@ -2,7 +2,7 @@ import { createPublicClient } from './supabase/public';
 import { DEFAULT_SETTINGS } from './defaults';
 import { todayInPNG } from './format';
 import type {
-  EventRow, NewsRow, Pillar, Program, SiteSettings, TeamMember,
+  BannerImage, BannerPage, EventRow, NewsRow, Pillar, PageBannerText, Program, SiteSettings, TeamMember,
 } from './types';
 
 type Order = { column: string; ascending?: boolean };
@@ -61,5 +61,23 @@ export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRo
   return {
     upcoming: all.filter((e) => e.event_date >= today),
     past: all.filter((e) => e.event_date < today).reverse(),
+  };
+}
+
+export const getBannerImages = () =>
+  listPublished<BannerImage>('banner_images', [{ column: 'sort_order' }, { column: 'created_at' }]);
+
+/** Slideshow images, seconds-per-slide and (for inner pages) the banner wording for one page. */
+export async function getBanner(page: BannerPage): Promise<{
+  images: string[];
+  interval: number;
+  text: PageBannerText | null;
+}> {
+  const [settings, rows] = await Promise.all([getSettings(), getBannerImages()]);
+  const seconds = Number(settings.banner_options.interval);
+  return {
+    images: rows.filter((r) => r.page_key === page).map((r) => r.image_url),
+    interval: Number.isFinite(seconds) ? Math.min(30, Math.max(2, seconds)) : 5,
+    text: page === 'home' ? null : settings[`banner_${page}` as const],
   };
 }

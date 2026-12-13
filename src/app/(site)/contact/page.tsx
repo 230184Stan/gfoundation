@@ -32,10 +32,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageHero
-        title="Get In Touch"
-        subtitle="Partner with us, volunteer, or simply reach out — we'd love to hear from you."
-      />
+      <PageHero page="contact" />
       <section className="section">
         <div className="container two-col">
           <div className="contact-info">

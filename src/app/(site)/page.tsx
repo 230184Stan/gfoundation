@@ -1,15 +1,21 @@
 import Link from 'next/link';
-import { getPillars, getSettings } from '@/lib/data';
+import BannerSlides from '@/components/BannerSlides';
+import { getBanner, getPillars, getSettings } from '@/lib/data';
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [{ home }, pillars] = await Promise.all([getSettings(), getPillars()]);
+  const [{ home }, pillars, banner] = await Promise.all([
+    getSettings(),
+    getPillars(),
+    getBanner('home'),
+  ]);
   const titleLines = home.title.split('\n');
 
   return (
     <>
       <section className="hero">
+        <BannerSlides images={banner.images} intervalSeconds={banner.interval} />
         <div className="hero-content">
           <p className="hero-eyebrow">{home.eyebrow}</p>
           <h1 className="hero-title">

@@ -13,11 +13,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero
-        variant="about-hero"
-        title="About Us"
-        subtitle="Who we are, what drives us, and the people behind the mission."
-      />
+      <PageHero page="about" variant="about-hero" />
 
       <section className="section">
         <div className="container two-col">

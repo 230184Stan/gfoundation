@@ -93,9 +93,28 @@ export type AboutSettings = {
 };
 export type PartnersSettings = { text: string };
 
+export type PageBannerText = { title: string; subtitle: string };
+export type BannerOptions = { interval: string };
+
 export type SiteSettings = {
   general: GeneralSettings;
   home: HomeSettings;
   about: AboutSettings;
   partners: PartnersSettings;
+  banner_about: PageBannerText;
+  banner_programs: PageBannerText;
+  banner_news: PageBannerText;
+  banner_contact: PageBannerText;
+  banner_options: BannerOptions;
+};
+
+export const BANNER_PAGES = ['home', 'about', 'programs', 'news', 'contact'] as const;
+export type BannerPage = (typeof BANNER_PAGES)[number];
+
+export type BannerImage = {
+  id: string;
+  page_key: BannerPage;
+  image_url: string;
+  sort_order: number;
+  is_published: boolean;
 };

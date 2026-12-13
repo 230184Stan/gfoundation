@@ -148,6 +148,11 @@ export const RESOURCES: Record<string, ResourceConfig> = {
   },
 };
 
+export const BANNER_TEXT_FIELDS: Field[] = [
+  { name: 'title', label: 'Banner title', type: 'text', required: true, wide: true },
+  { name: 'subtitle', label: 'Banner subtitle', type: 'textarea', rows: 2, wide: true },
+];
+
 export type SettingsGroup = { key: string; title: string; fields: Field[] };
 
 export const SETTINGS_GROUPS: SettingsGroup[] = [

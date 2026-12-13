@@ -29,4 +29,21 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   partners: {
     text: 'We actively collaborate with international organizations, local governments, and community stakeholders to maximize impact and foster sustainable development.',
   },
+  banner_about: {
+    title: 'About Us',
+    subtitle: 'Who we are, what drives us, and the people behind the mission.',
+  },
+  banner_programs: {
+    title: 'Programs & Events',
+    subtitle: "What we do, where we've been, and what's coming next.",
+  },
+  banner_news: {
+    title: 'News & Updates',
+    subtitle: 'Announcements, milestones, and stories from the Gamuna Foundation.',
+  },
+  banner_contact: {
+    title: 'Get In Touch',
+    subtitle: "Partner with us, volunteer, or simply reach out — we'd love to hear from you.",
+  },
+  banner_options: { interval: '5' },
 };
