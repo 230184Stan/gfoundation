@@ -1,7 +1,7 @@
 import { EVENT_BADGES } from '@/lib/types';
 
 export type FieldType =
-  | 'text' | 'textarea' | 'url' | 'date' | 'number' | 'select' | 'image' | 'checkbox';
+  | 'text' | 'textarea' | 'url' | 'date' | 'number' | 'select' | 'image' | 'images' | 'checkbox';
 
 export type Field = {
   name: string;
@@ -63,10 +63,13 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     addLabel: 'Add program',
     primary: 'title',
     secondary: 'description',
+    thumb: 'image_urls',
+    imageFolder: 'programs',
     order: [{ column: 'sort_order' }],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true, wide: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true, wide: true },
+      { name: 'image_urls', label: 'Photos of the program', type: 'images', wide: true, help: 'Add as many as you like. The first photo is shown largest.' },
       sortField,
       publishedField,
     ],
@@ -78,6 +81,8 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     addLabel: 'Add event',
     primary: 'title',
     secondary: 'event_date',
+    thumb: 'image_urls',
+    imageFolder: 'events',
     order: [{ column: 'event_date', ascending: false }],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true, wide: true },
@@ -93,6 +98,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       { name: 'time_label', label: 'Time', type: 'text', help: 'e.g. 9:00 AM – 4:00 PM (shown on upcoming events).' },
       { name: 'description', label: 'Description', type: 'textarea', wide: true },
       { name: 'outcome', label: 'Outcome', type: 'text', wide: true, help: 'Shown once the event is in the past, e.g. “120 youth attended”.' },
+      { name: 'image_urls', label: 'Event photos', type: 'images', wide: true, help: 'Add as many as you like. The first photo is shown largest.' },
       publishedField,
     ],
   },

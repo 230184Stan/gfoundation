@@ -11,6 +11,7 @@ export type Program = {
   id: string;
   title: string;
   description: string;
+  image_urls: string[];
   sort_order: number;
   is_published: boolean;
 };
@@ -35,6 +36,7 @@ export type EventRow = {
   location: string | null;
   time_label: string | null;
   outcome: string | null;
+  image_urls: string[];
   is_published: boolean;
 };
 
