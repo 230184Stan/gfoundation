@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Gallery from '@/components/Gallery';
 import PageHero from '@/components/PageHero';
 import { getNews } from '@/lib/data';
 import { longDate } from '@/lib/format';
@@ -23,7 +24,10 @@ export default async function NewsPage() {
                   <span className="news-tag">{item.tag}</span>
                   <span className="news-date">{item.date_label || longDate(item.published_on)}</span>
                   <h3 className="news-title">{item.title}</h3>
-                  {item.image_url && <img src={item.image_url} alt="" className="news-image" loading="lazy" />}
+                  <Gallery
+                    images={item.image_urls?.length ? item.image_urls : item.image_url ? [item.image_url] : []}
+                    label={item.title}
+                  />
                   <p className="news-body">{item.body}</p>
                   {item.source_url && (
                     <a className="news-source" href={item.source_url} target="_blank" rel="noopener noreferrer">

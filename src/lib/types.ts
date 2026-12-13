@@ -51,6 +51,7 @@ export type NewsRow = {
   source_url: string | null;
   source_label: string | null;
   image_url: string | null;
+  image_urls: string[];
   is_published: boolean;
 };
 

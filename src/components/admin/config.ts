@@ -111,7 +111,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     addLabel: 'Add news post',
     primary: 'title',
     secondary: 'tag',
-    thumb: 'image_url',
+    thumb: 'image_urls',
     imageFolder: 'news',
     order: [{ column: 'published_on', ascending: false }],
     fields: [
@@ -120,7 +120,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       { name: 'published_on', label: 'Date', type: 'date', required: true },
       { name: 'date_label', label: 'Date shown as (optional)', type: 'text', help: 'e.g. “July 2026”.' },
       { name: 'body', label: 'Text', type: 'textarea', required: true, wide: true, rows: 7 },
-      { name: 'image_url', label: 'Image (optional)', type: 'image', wide: true },
+      { name: 'image_urls', label: 'Photos (optional)', type: 'images', wide: true, help: 'Add as many as you like. The first photo is shown largest.' },
       { name: 'source_url', label: 'Source link (optional)', type: 'url' },
       { name: 'source_label', label: 'Link text', type: 'text', help: 'e.g. Read more at The National' },
       publishedField,
