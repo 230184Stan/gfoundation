@@ -12,10 +12,7 @@ export default async function NewsPage() {
 
   return (
     <>
-      <PageHero
-        title="News & Updates"
-        subtitle="Announcements, milestones, and stories from the Gamuna Foundation."
-      />
+      <PageHero page="news" />
       <section className="section news-section">
         <div className="container">
           <h2 className="section-title">Latest News</h2>

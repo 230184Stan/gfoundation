@@ -40,11 +40,7 @@ export default async function ProgramsPage() {
 
   return (
     <>
-      <PageHero
-        variant="programs-hero"
-        title="Programs & Events"
-        subtitle="What we do, where we've been, and what's coming next."
-      />
+      <PageHero page="programs" variant="programs-hero" />
 
       <section className="section">
         <div className="container">
