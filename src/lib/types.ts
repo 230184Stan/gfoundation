@@ -1,6 +1,7 @@
 export type Pillar = {
   id: string;
   icon: string;
+  icon_url: string | null;
   title: string;
   description: string;
   sort_order: number;

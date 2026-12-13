@@ -38,7 +38,9 @@ export default async function HomePage() {
             <div className="pillars-grid">
               {pillars.map((p) => (
                 <div className="pillar-card" key={p.id}>
-                  <div className="pillar-icon">{p.icon}</div>
+                  <div className="pillar-icon">
+                    {p.icon_url ? <img src={p.icon_url} alt="" className="pillar-icon-img" loading="lazy" /> : p.icon}
+                  </div>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
                 </div>

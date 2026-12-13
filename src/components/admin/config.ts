@@ -47,9 +47,11 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     addLabel: 'Add card',
     primary: 'title',
     secondary: 'description',
+    imageFolder: 'pillars',
     order: [{ column: 'sort_order' }],
     fields: [
-      { name: 'icon', label: 'Icon (emoji)', type: 'text', required: true },
+      { name: 'icon_url', label: 'Icon image (optional)', type: 'image', wide: true, help: 'Upload a small square picture or logo (PNG with a transparent background works best). It is shown instead of the emoji.' },
+      { name: 'icon', label: 'Emoji (used if there is no image)', type: 'text' },
       sortField,
       { name: 'title', label: 'Title', type: 'text', required: true, wide: true },
       { name: 'description', label: 'Description', type: 'textarea', required: true, wide: true },

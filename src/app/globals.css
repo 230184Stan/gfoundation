@@ -1207,3 +1207,5 @@ body {
   position: absolute; right: -4px; bottom: -4px; min-width: 1.2rem; padding: 0 0.3rem; border-radius: 10px;
   background: var(--green-dark); color: var(--white); font-family: var(--font-display); font-size: 0.65rem; text-align: center;
 }
+
+.pillar-icon-img { display: block; width: 3.5rem; height: 3.5rem; object-fit: contain; }
