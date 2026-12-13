@@ -37,6 +37,7 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
     const v: Values = {};
     for (const f of config.fields) {
       if (f.type === 'checkbox') v[f.name] = true;
+      else if (f.type === 'images') v[f.name] = [];
       else if (f.type === 'select') v[f.name] = f.options?.[0]?.value ?? '';
       else if (f.name === 'sort_order') {
         const max = Math.max(0, ...(rows ?? []).map((r) => Number(r.sort_order) || 0));
@@ -52,7 +53,9 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
 
   function startEdit(row: Row) {
     const v: Values = {};
-    for (const f of config.fields) v[f.name] = (row[f.name] as Value) ?? (f.type === 'checkbox' ? false : '');
+    for (const f of config.fields) {
+      v[f.name] = (row[f.name] as Value) ?? (f.type === 'checkbox' ? false : f.type === 'images' ? [] : '');
+    }
     setValues(v);
     setEditingId(row.id);
     setFlash('');
@@ -69,6 +72,7 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
       const raw = values[f.name];
       if (f.type === 'number') payload[f.name] = Number(raw) || 0;
       else if (f.type === 'checkbox') payload[f.name] = Boolean(raw);
+      else if (f.type === 'images') payload[f.name] = Array.isArray(raw) ? raw : [];
       else {
         const s = typeof raw === 'string' ? raw.trim() : '';
         const nullable = NULLABLE_FIELDS.has(f.name) || f.type === 'image' || f.type === 'url';
@@ -149,9 +153,18 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
           {rows.map((row) => (
             <div className="record-item" key={row.id}>
               <div className="record-main">
-                {config.thumb && (
-                  <img className="record-thumb" alt="" src={(row[config.thumb] as string) || '/assets/team/placeholder.png'} />
-                )}
+                {config.thumb && (() => {
+                  const t = row[config.thumb!];
+                  if (Array.isArray(t)) {
+                    return t.length > 0 ? (
+                      <span className="record-thumb-wrap">
+                        <img className="record-thumb" alt="" src={t[0] as string} />
+                        {t.length > 1 && <span className="record-thumb-count">{t.length}</span>}
+                      </span>
+                    ) : null;
+                  }
+                  return <img className="record-thumb" alt="" src={(t as string) || '/assets/team/placeholder.png'} />;
+                })()}
                 <div>
                   <strong>
                     {String(row[config.primary] ?? '')}

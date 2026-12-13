@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Gallery from '@/components/Gallery';
 import PageHero from '@/components/PageHero';
 import { getEvents, getPrograms, getSettings } from '@/lib/data';
 import { capitalise, eventDateParts } from '@/lib/format';
@@ -21,6 +22,7 @@ function EventCard({ event, past }: { event: EventRow; past?: boolean }) {
         <span className={`event-badge badge-${event.badge}`}>{capitalise(event.badge)}</span>
         <h3 className="event-title">{event.title}</h3>
         {event.description && <p className="event-desc">{event.description}</p>}
+        <Gallery images={event.image_urls} label={event.title} />
         <div className="event-meta">
           {event.location && <span>📍 {event.location}</span>}
           {!past && event.time_label && <span>🕘 {event.time_label}</span>}
@@ -52,6 +54,7 @@ export default async function ProgramsPage() {
                 <div className="program-body">
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
+                  <Gallery images={p.image_urls} label={p.title} />
                 </div>
               </div>
             ))}

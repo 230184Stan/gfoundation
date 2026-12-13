@@ -98,6 +98,10 @@ create table if not exists public.team_members (
   created_at   timestamptz not null default now()
 );
 
+-- Photo galleries (programs and events). Re-runnable on existing databases.
+alter table public.programs add column if not exists image_urls text[] not null default '{}';
+alter table public.events   add column if not exists image_urls text[] not null default '{}';
+
 -- Public can read published rows; only admins can write.
 do $$
 declare t text;
