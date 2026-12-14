@@ -64,6 +64,9 @@ export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRo
   };
 }
 
+/** Every banner slideshow changes slide every 5 seconds. */
+const BANNER_SECONDS = 5;
+
 export const getBannerImages = () =>
   listPublished<BannerImage>('banner_images', [{ column: 'sort_order' }, { column: 'created_at' }]);
 
@@ -74,10 +77,9 @@ export async function getBanner(page: BannerPage): Promise<{
   text: PageBannerText | null;
 }> {
   const [settings, rows] = await Promise.all([getSettings(), getBannerImages()]);
-  const seconds = Number(settings.banner_options.interval);
   return {
     images: rows.filter((r) => r.page_key === page).map((r) => r.image_url),
-    interval: Number.isFinite(seconds) ? Math.min(30, Math.max(2, seconds)) : 5,
+    interval: BANNER_SECONDS,
     text: page === 'home' ? null : settings[`banner_${page}` as const],
   };
 }

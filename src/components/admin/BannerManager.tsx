@@ -16,7 +16,6 @@ const PAGES: { id: BannerPage; label: string }[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const INTERVALS = [3, 4, 5, 6, 8, 10, 15];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const PUBLIC_MARKER = '/object/public/media/';
 
@@ -237,7 +236,7 @@ function Slideshow({ page }: { page: BannerPage }) {
         {shown === 0 && 'No images yet — the page shows its default banner photo. '}
         {shown === 1 && 'One image shows as a still banner. '}
         {shown > 1 && `${shown} images play as a slideshow, in the order below. `}
-        Add two or more to make it change automatically. Wide landscape photos (at least 1600 px across,
+        Add two or more and the banner changes slide every 5 seconds. Wide landscape photos (at least 1600 px across,
         up to 5 MB each) look best.
       </p>
 
@@ -282,45 +281,6 @@ function Slideshow({ page }: { page: BannerPage }) {
   );
 }
 
-/* ---------- Slideshow speed (applies to every page) ---------- */
-function SpeedPicker() {
-  const supabase = useMemo(() => createBrowserSupabase(), []);
-  const [seconds, setSeconds] = useState<string>(DEFAULT_SETTINGS.banner_options.interval);
-  const [msg, setMsg] = useState<Msg>(null);
-
-  useEffect(() => {
-    void (async () => {
-      const { data } = await supabase.from('site_settings').select('value').eq('key', 'banner_options').maybeSingle();
-      const v = (data?.value as { interval?: string } | null)?.interval;
-      if (v) setSeconds(String(v));
-    })();
-  }, [supabase]);
-
-  async function save(next: string) {
-    setSeconds(next);
-    setMsg(null);
-    const { error } = await supabase
-      .from('site_settings')
-      .upsert({ key: 'banner_options', value: { interval: next }, updated_at: new Date().toISOString() });
-    if (error) return setMsg({ kind: 'error', text: error.message });
-    await revalidateSite();
-    setMsg({ kind: 'ok', text: 'Speed saved.' });
-  }
-
-  return (
-    <div className="admin-form" style={{ marginBottom: '1.5rem' }}>
-      <div className="field wide">
-        <label htmlFor="banner-speed">Time each slide is shown (all pages)</label>
-        <select id="banner-speed" value={seconds} onChange={(e) => void save(e.target.value)}>
-          {INTERVALS.map((n) => <option key={n} value={n}>{n} seconds</option>)}
-          {!INTERVALS.includes(Number(seconds)) && <option value={seconds}>{seconds} seconds</option>}
-        </select>
-        {msg && <p className="help" style={{ color: msg.kind === 'error' ? '#b3261e' : undefined }}>{msg.text}</p>}
-      </div>
-    </div>
-  );
-}
-
 export default function BannerManager() {
   const [page, setPage] = useState<BannerPage>('home');
 
@@ -335,8 +295,6 @@ export default function BannerManager() {
           </p>
         </div>
       </div>
-
-      <SpeedPicker />
 
       <nav className="banner-page-picker" aria-label="Choose a page">
         {PAGES.map((p) => (
