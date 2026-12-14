@@ -64,8 +64,8 @@ export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRo
   };
 }
 
-/** Every banner slideshow changes slide every 5 seconds. */
-const BANNER_SECONDS = 5;
+/** Every banner slideshow changes slide every 10 seconds. */
+const BANNER_SECONDS = 10;
 
 export const getBannerImages = () =>
   listPublished<BannerImage>('banner_images', [{ column: 'sort_order' }, { column: 'created_at' }]);

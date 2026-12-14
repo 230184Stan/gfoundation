@@ -236,7 +236,7 @@ function Slideshow({ page }: { page: BannerPage }) {
         {shown === 0 && 'No images yet — the page shows its default banner photo. '}
         {shown === 1 && 'One image shows as a still banner. '}
         {shown > 1 && `${shown} images play as a slideshow, in the order below. `}
-        Add two or more and the banner changes slide every 5 seconds. Wide landscape photos (at least 1600 px across,
+        Add two or more and the banner changes slide every 10 seconds. Wide landscape photos (at least 1600 px across,
         up to 5 MB each) look best.
       </p>
 
