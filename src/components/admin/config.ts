@@ -180,6 +180,10 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       },
       sortField,
       { name: 'photo_url', label: 'Photo', type: 'image', wide: true },
+      { name: 'bio', label: 'Profile / biography (optional)', type: 'textarea', rows: 8, wide: true, help: 'Shown on the member\'s own profile page. Press Enter twice to start a new paragraph. Leave empty for no profile page.' },
+      { name: 'expertise', label: 'Skills & interests (optional)', type: 'text', wide: true, help: 'e.g. Youth leadership, Public speaking, Community projects' },
+      { name: 'contact_email', label: 'Public email (optional)', type: 'text', wide: true, help: 'Shown on the profile for anyone to see. Leave empty to keep it private.' },
+      { name: 'link_url', label: 'Website or LinkedIn link (optional)', type: 'url', wide: true, help: 'Must start with https://' },
       publishedField,
     ],
   },
@@ -232,4 +236,4 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
 ];
 
 /** Optional text fields: an empty box is stored as NULL rather than ''. */
-export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label', 'about']);
+export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label', 'about', 'bio', 'expertise', 'contact_email', 'link_url']);

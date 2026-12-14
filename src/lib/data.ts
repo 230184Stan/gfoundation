@@ -54,6 +54,25 @@ export const getNews = () =>
 export const getTeam = () =>
   listPublished<TeamMember>('team_members', [{ column: 'sort_order' }, { column: 'created_at' }]);
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function getTeamMember(id: string): Promise<TeamMember | null> {
+  if (!UUID.test(id)) return null;
+  const supabase = createPublicClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('team_members')
+    .select('*')
+    .eq('id', id)
+    .eq('is_published', true)
+    .maybeSingle();
+  if (error) {
+    console.error('[data] failed to load team member:', error.message);
+    return null;
+  }
+  return (data as TeamMember | null) ?? null;
+}
+
 /** Upcoming = today or later (soonest first). Past = earlier (most recent first). */
 export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRow[] }> {
   const all = await listPublished<EventRow>('events', [{ column: 'event_date' }]);

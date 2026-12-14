@@ -61,6 +61,10 @@ export type TeamMember = {
   role: string;
   photo_url: string | null;
   group_name: 'executive' | 'training';
+  bio: string | null;
+  expertise: string | null;
+  contact_email: string | null;
+  link_url: string | null;
   sort_order: number;
   is_published: boolean;
 };

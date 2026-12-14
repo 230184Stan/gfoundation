@@ -98,6 +98,11 @@ create table if not exists public.team_members (
   created_at   timestamptz not null default now()
 );
 
+alter table public.team_members add column if not exists bio           text;
+alter table public.team_members add column if not exists expertise     text;
+alter table public.team_members add column if not exists contact_email text;
+alter table public.team_members add column if not exists link_url      text;
+
 alter table public.pillars add column if not exists icon_url text;
 
 alter table public.news add column if not exists image_urls text[] not null default '{}';

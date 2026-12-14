@@ -32,7 +32,7 @@ export default async function AboutPage() {
       </section>
 
       {executives.length > 0 && (
-        <section className="section team-section">
+        <section className="section team-section" id="team">
           <div className="container">
             <h2 className="section-title">Executive Team</h2>
             <div className="team-cards-grid">
