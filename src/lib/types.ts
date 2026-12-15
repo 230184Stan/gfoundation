@@ -60,7 +60,7 @@ export type TeamMember = {
   name: string;
   role: string;
   photo_url: string | null;
-  group_name: 'executive' | 'training';
+  group_name: TeamGroup;
   bio: string | null;
   expertise: string | null;
   contact_email: string | null;
@@ -136,4 +136,12 @@ export type Partner = {
   website_url: string | null;
   sort_order: number;
   is_published: boolean;
+};
+
+export type TeamGroup = 'executive' | 'training' | 'donation_awareness';
+
+export const TEAM_GROUP_LABELS: Record<TeamGroup, string> = {
+  executive: 'Executive Team',
+  training: 'Training Committee',
+  donation_awareness: 'Donation Drive & Awareness Committee',
 };

@@ -92,7 +92,7 @@ create table if not exists public.team_members (
   name         text not null,
   role         text not null,
   photo_url    text,
-  group_name   text not null default 'executive' check (group_name in ('executive','training')),
+  group_name   text not null default 'executive' check (group_name in ('executive','training','donation_awareness')),
   sort_order   int  not null default 0,
   is_published boolean not null default true,
   created_at   timestamptz not null default now()

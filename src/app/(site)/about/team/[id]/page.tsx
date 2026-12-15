@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTeamMember } from '@/lib/data';
+import { TEAM_GROUP_LABELS } from '@/lib/types';
 
 export const revalidate = 60;
 
@@ -37,7 +38,7 @@ export default async function TeamMemberPage({ params }: Props) {
             <div className="member-role">{m.role}</div>
             <h1 className="profile-name">{m.name}</h1>
             <div className="profile-group">
-              {m.group_name === 'training' ? 'Training Committee' : 'Executive Team'}
+              {TEAM_GROUP_LABELS[m.group_name] ?? 'Team'}
             </div>
           </div>
         </div>

@@ -158,7 +158,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
   team: {
     table: 'team_members',
     title: 'Team members',
-    hint: 'Executive team and training committee shown on the About page.',
+    hint: 'Executive team and committees shown on the About page.',
     addLabel: 'Add team member',
     primary: 'name',
     secondary: 'role',
@@ -176,6 +176,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
         options: [
           { value: 'executive', label: 'Executive Team' },
           { value: 'training', label: 'Training Committee' },
+          { value: 'donation_awareness', label: 'Donation Drive & Awareness Committee' },
         ],
       },
       sortField,

@@ -10,6 +10,7 @@ export default async function AboutPage() {
   const [{ about }, team] = await Promise.all([getSettings(), getTeam()]);
   const executives = team.filter((m) => m.group_name === 'executive');
   const training = team.filter((m) => m.group_name === 'training');
+  const donation = team.filter((m) => m.group_name === 'donation_awareness');
 
   return (
     <>
@@ -48,6 +49,17 @@ export default async function AboutPage() {
             <h2 className="section-title">Training Committee</h2>
             <div className="team-cards-grid committee-grid">
               {training.map((m) => <TeamCard key={m.id} member={m} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {donation.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">Donation Drive &amp; Awareness Committee</h2>
+            <div className="team-cards-grid">
+              {donation.map((m) => <TeamCard key={m.id} member={m} />)}
             </div>
           </div>
         </section>
