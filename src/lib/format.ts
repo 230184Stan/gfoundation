@@ -15,6 +15,20 @@ export function eventDateParts(iso: string) {
   return { year, month: MONTHS[month] ?? '', day };
 }
 
+/** "14–18 November 2026", "28 November – 3 December 2026", or one date. Empty end = single day. */
+export function dateRangeLabel(startIso: string, endIso: string | null): string {
+  const s = parseDate(startIso);
+  if (!endIso || endIso <= startIso) return `${Number(s.day)} ${LONG_MONTHS[s.month] ?? ''} ${s.year}`;
+  const e = parseDate(endIso);
+  if (s.year === e.year && s.month === e.month) {
+    return `${Number(s.day)}–${Number(e.day)} ${LONG_MONTHS[s.month] ?? ''} ${s.year}`;
+  }
+  if (s.year === e.year) {
+    return `${Number(s.day)} ${LONG_MONTHS[s.month] ?? ''} – ${Number(e.day)} ${LONG_MONTHS[e.month] ?? ''} ${s.year}`;
+  }
+  return `${Number(s.day)} ${LONG_MONTHS[s.month] ?? ''} ${s.year} – ${Number(e.day)} ${LONG_MONTHS[e.month] ?? ''} ${e.year}`;
+}
+
 export function longDate(iso: string): string {
   const { year, month, day } = parseDate(iso);
   return `${LONG_MONTHS[month] ?? ''} ${Number(day)}, ${year}`;

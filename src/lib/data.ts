@@ -77,9 +77,11 @@ export async function getTeamMember(id: string): Promise<TeamMember | null> {
 export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRow[] }> {
   const all = await listPublished<EventRow>('events', [{ column: 'event_date' }]);
   const today = todayInPNG();
+  // A multi-day program stays "upcoming" until its last day has passed.
+  const lastDay = (e: EventRow) => (e.end_date && e.end_date > e.event_date ? e.end_date : e.event_date);
   return {
-    upcoming: all.filter((e) => e.event_date >= today),
-    past: all.filter((e) => e.event_date < today).reverse(),
+    upcoming: all.filter((e) => lastDay(e) >= today),
+    past: all.filter((e) => lastDay(e) < today).reverse(),
   };
 }
 

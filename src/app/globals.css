@@ -1235,3 +1235,9 @@ a.partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .profile-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .profile-links a { color: var(--green-mid); font-weight: 600; }
 @media (max-width: 600px) { .profile-photo { width: 8rem; height: 8rem; } .profile-name { font-size: 1.5rem; } }
+
+/* ---- UPCOMING PROGRAMS: date ranges, stakeholders, new types ---- */
+.event-day-range { font-size: 1.35rem; white-space: nowrap; }
+.event-stakeholders { font-size: 0.9rem; color: var(--text-mid); margin: 0.4rem 0; }
+.badge-awareness { background: #fff8e1; color: #b26a00; }
+.badge-meeting   { background: #eceff1; color: #37474f; }

@@ -25,6 +25,8 @@ export const EVENT_BADGES = [
   'launch',
   'service',
   'training',
+  'awareness',
+  'meeting',
 ] as const;
 export type EventBadge = (typeof EVENT_BADGES)[number];
 
@@ -32,10 +34,12 @@ export type EventRow = {
   id: string;
   title: string;
   description: string;
-  event_date: string; // YYYY-MM-DD
+  event_date: string; // YYYY-MM-DD (start date)
+  end_date: string | null; // YYYY-MM-DD, for programs that run over several days
   badge: EventBadge;
   location: string | null;
   time_label: string | null;
+  stakeholders: string | null;
   outcome: string | null;
   image_urls: string[];
   is_published: boolean;

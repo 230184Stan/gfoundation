@@ -65,7 +65,7 @@ create table if not exists public.events (
   description  text not null default '',
   event_date   date not null,
   badge        text not null default 'workshop'
-               check (badge in ('workshop','outreach','seminar','donation','launch','service','training')),
+               check (badge in ('workshop','outreach','seminar','donation','launch','service','training','awareness','meeting')),
   location     text,
   time_label   text,          -- e.g. "9:00 AM – 4:00 PM"
   outcome      text,          -- shown on past events, e.g. "Successfully launched"
@@ -97,6 +97,9 @@ create table if not exists public.team_members (
   is_published boolean not null default true,
   created_at   timestamptz not null default now()
 );
+
+alter table public.events add column if not exists end_date     date;
+alter table public.events add column if not exists stakeholders text;
 
 alter table public.team_members add column if not exists bio           text;
 alter table public.team_members add column if not exists expertise     text;

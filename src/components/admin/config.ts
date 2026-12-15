@@ -79,8 +79,8 @@ export const RESOURCES: Record<string, ResourceConfig> = {
   events: {
     table: 'events',
     title: 'Events',
-    hint: 'Events move from “Upcoming” to “Past” automatically once their date has passed.',
-    addLabel: 'Add event',
+    hint: 'Add upcoming programs and events here. For a program that runs over several days, fill in both dates. It moves from “Upcoming” to “Past” automatically after its last day.',
+    addLabel: 'Add upcoming program / event',
     primary: 'title',
     secondary: 'event_date',
     thumb: 'image_urls',
@@ -88,7 +88,8 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     order: [{ column: 'event_date', ascending: false }],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true, wide: true },
-      { name: 'event_date', label: 'Date', type: 'date', required: true },
+      { name: 'event_date', label: 'Start date', type: 'date', required: true },
+      { name: 'end_date', label: 'End date (optional)', type: 'date', help: 'Only for programs that run over several days, e.g. 14–18 November.' },
       {
         name: 'badge',
         label: 'Type',
@@ -96,9 +97,10 @@ export const RESOURCES: Record<string, ResourceConfig> = {
         required: true,
         options: EVENT_BADGES.map((b) => ({ value: b, label: b[0].toUpperCase() + b.slice(1) })),
       },
-      { name: 'location', label: 'Location', type: 'text' },
+      { name: 'location', label: 'District / Location', type: 'text' },
       { name: 'time_label', label: 'Time', type: 'text', help: 'e.g. 9:00 AM – 4:00 PM (shown on upcoming events).' },
-      { name: 'description', label: 'Description', type: 'textarea', wide: true },
+      { name: 'description', label: 'Activities / description', type: 'textarea', wide: true },
+      { name: 'stakeholders', label: 'Stakeholders involved (optional)', type: 'text', wide: true, help: 'e.g. Students & youths, Police and CIS personnel' },
       { name: 'outcome', label: 'Outcome', type: 'text', wide: true, help: 'Shown once the event is in the past, e.g. “120 youth attended”.' },
       { name: 'image_urls', label: 'Event photos', type: 'images', wide: true, help: 'Add as many as you like. The first photo is shown largest.' },
       publishedField,
@@ -237,4 +239,4 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
 ];
 
 /** Optional text fields: an empty box is stored as NULL rather than ''. */
-export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label', 'about', 'bio', 'expertise', 'contact_email', 'link_url']);
+export const NULLABLE_FIELDS = new Set(['location', 'time_label', 'outcome', 'date_label', 'source_label', 'about', 'bio', 'expertise', 'contact_email', 'link_url', 'end_date', 'stakeholders']);
