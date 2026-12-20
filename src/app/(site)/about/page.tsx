@@ -34,7 +34,7 @@ export default async function AboutPage() {
       </section>
 
       {objectives.length > 0 && (
-        <section className="section objectives-section">
+        <section className="section objectives-section" id="objectives">
           <div className="container">
             <h2 className="section-title">Our Objectives</h2>
             <div className="objectives-grid">

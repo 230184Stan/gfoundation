@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import BannerSlides from '@/components/BannerSlides';
 import EventCard from '@/components/EventCard';
-import { getBanner, getEvents, getNews, getPillars, getSettings } from '@/lib/data';
+import { getBanner, getEvents, getNews, getObjectives, getPillars, getSettings } from '@/lib/data';
 import { longDate } from '@/lib/format';
 
 export const revalidate = 60;
 
 const PREVIEW_COUNT = 3;
+const OBJECTIVE_PREVIEW_COUNT = 6;
 
 /** Plain-text teaser of a news body, cut at a word boundary. */
 function excerpt(body: string, max = 150): string {
@@ -16,17 +17,19 @@ function excerpt(body: string, max = 150): string {
 }
 
 export default async function HomePage() {
-  const [{ home }, pillars, banner, { upcoming, past }, news] = await Promise.all([
+  const [{ home }, pillars, banner, { upcoming, past }, news, objectives] = await Promise.all([
     getSettings(),
     getPillars(),
     getBanner('home'),
     getEvents(),
     getNews(),
+    getObjectives(),
   ]);
   // Show upcoming events; if there are none, show the most recent past ones instead.
   const showingUpcoming = upcoming.length > 0;
   const eventPreview = (showingUpcoming ? upcoming : past).slice(0, PREVIEW_COUNT);
   const newsPreview = news.slice(0, PREVIEW_COUNT);
+  const objectivePreview = objectives.slice(0, OBJECTIVE_PREVIEW_COUNT);
   const titleLines = home.title.split('\n');
 
   return (
@@ -62,6 +65,35 @@ export default async function HomePage() {
                   <p>{p.description}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {objectivePreview.length > 0 && (
+        <section className="section home-objectives-section">
+          <div className="container">
+            <h2 className="section-title">Our Objectives</h2>
+            <div className="home-objectives-grid">
+              {objectivePreview.map((o, i) => (
+                <Link href="/about#objectives" className="home-objective-card" key={o.id}>
+                  {o.image_urls?.[0] && (
+                    <img src={o.image_urls[0]} alt="" className="home-objective-img" loading="lazy" />
+                  )}
+                  <div className="home-objective-body">
+                    <span className="home-objective-num">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{o.title}</h3>
+                    <p>{excerpt(o.description, 120)}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="center preview-more">
+              <Link href="/about#objectives" className="btn btn-primary">
+                {objectives.length > objectivePreview.length
+                  ? `See All ${objectives.length} Objectives`
+                  : 'Learn More About Us'}
+              </Link>
             </div>
           </div>
         </section>
