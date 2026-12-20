@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Gallery from '@/components/Gallery';
 import PageHero from '@/components/PageHero';
 import TeamCard from '@/components/TeamCard';
 import { getObjectives, getSettings, getTeam } from '@/lib/data';
@@ -43,6 +44,7 @@ export default async function AboutPage() {
                   <div className="program-body">
                     <h3>{o.title}</h3>
                     <p>{o.description}</p>
+                    <Gallery images={o.image_urls} label={o.title} />
                   </div>
                 </div>
               ))}

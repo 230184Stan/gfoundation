@@ -154,6 +154,7 @@ export type Objective = {
   id: string;
   title: string;
   description: string;
+  image_urls: string[];
   sort_order: number;
   is_published: boolean;
 };

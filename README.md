@@ -61,7 +61,8 @@ Push the project to GitHub, import it in Vercel, and add the same two environmen
   interests, a public email and a website/LinkedIn link. Members with any profile information get a
   "View profile" link on the About page. Run `supabase/team-profiles.sql` once if your database was set up earlier.
 - **Objectives** – the numbered list of the Foundation's objectives on the About page. Add, edit, reorder
-  or hide them. Run `supabase/objectives.sql` once: it creates the table and loads the 10 objectives.
+  or hide them, and add photos to each. Run `supabase/objectives.sql` once: it creates the table and loads the
+  10 objectives. (If you ran it before photos were added, also run `supabase/objective-images.sql`.)
 - **Partners** – add people or organizations you work with (name, type, short description, logo or photo,
   website link). They appear as cards in the Partnerships section of the Programs page. Run
   `supabase/partners.sql` once to create the table if your database was set up earlier.

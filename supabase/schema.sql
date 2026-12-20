@@ -98,6 +98,8 @@ create table if not exists public.team_members (
   created_at   timestamptz not null default now()
 );
 
+alter table public.objectives add column if not exists image_urls text[] not null default '{}';
+
 alter table public.events add column if not exists end_date     date;
 alter table public.events add column if not exists stakeholders text;
 
