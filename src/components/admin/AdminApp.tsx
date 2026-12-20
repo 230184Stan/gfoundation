@@ -10,7 +10,7 @@ import SignOutButton from './SignOutButton';
 import { RESOURCES } from './config';
 import { createBrowserSupabase } from '@/lib/supabase/client';
 
-type TabId = 'settings' | 'banners' | 'pillars' | 'programs' | 'events' | 'news' | 'partners' | 'team' | 'messages';
+type TabId = 'settings' | 'banners' | 'pillars' | 'programs' | 'events' | 'news' | 'objectives' | 'partners' | 'team' | 'messages';
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'settings', label: 'Site text' },
@@ -19,6 +19,7 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'programs', label: 'Programs' },
   { id: 'events', label: 'Events' },
   { id: 'news', label: 'News' },
+  { id: 'objectives', label: 'Objectives' },
   { id: 'partners', label: 'Partners' },
   { id: 'team', label: 'Team' },
   { id: 'messages', label: 'Messages' },

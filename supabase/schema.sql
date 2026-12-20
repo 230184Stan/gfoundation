@@ -175,6 +175,26 @@ create policy "admin insert"   on public.partners for insert with check (public.
 create policy "admin update"   on public.partners for update using (public.is_admin()) with check (public.is_admin());
 create policy "admin delete"   on public.partners for delete using (public.is_admin());
 
+-- ---------- Foundation objectives ----------
+create table if not exists public.objectives (
+  id           uuid primary key default gen_random_uuid(),
+  title        text not null,
+  description  text not null default '',
+  sort_order   int  not null default 0,
+  is_published boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+
+alter table public.objectives enable row level security;
+drop policy if exists "read published" on public.objectives;
+drop policy if exists "admin insert"   on public.objectives;
+drop policy if exists "admin update"   on public.objectives;
+drop policy if exists "admin delete"   on public.objectives;
+create policy "read published" on public.objectives for select using (is_published or public.is_admin());
+create policy "admin insert"   on public.objectives for insert with check (public.is_admin());
+create policy "admin update"   on public.objectives for update using (public.is_admin()) with check (public.is_admin());
+create policy "admin delete"   on public.objectives for delete using (public.is_admin());
+
 -- ---------- Contact-form messages ----------
 create table if not exists public.messages (
   id         uuid primary key default gen_random_uuid(),

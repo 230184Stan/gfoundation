@@ -1241,3 +1241,10 @@ a.partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .event-stakeholders { font-size: 0.9rem; color: var(--text-mid); margin: 0.4rem 0; }
 .badge-awareness { background: #fff8e1; color: #b26a00; }
 .badge-meeting   { background: #eceff1; color: #37474f; }
+
+/* ---- OBJECTIVES (About page) ---- */
+.objectives-section { background: var(--off-white); }
+.objectives-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.objectives-grid .program-item { padding: 1.5rem; }
+.objectives-grid .program-body p { white-space: pre-line; }
+@media (max-width: 800px) { .objectives-grid { grid-template-columns: 1fr; } }

@@ -2,7 +2,7 @@ import { createPublicClient } from './supabase/public';
 import { DEFAULT_SETTINGS } from './defaults';
 import { todayInPNG } from './format';
 import type {
-  BannerImage, BannerPage, EventRow, NewsRow, Partner, Pillar, PageBannerText, Program, SiteSettings, TeamMember,
+  BannerImage, BannerPage, EventRow, NewsRow, Objective, Partner, Pillar, PageBannerText, Program, SiteSettings, TeamMember,
 } from './types';
 
 type Order = { column: string; ascending?: boolean };
@@ -107,3 +107,6 @@ export async function getBanner(page: BannerPage): Promise<{
 
 export const getPartners = () =>
   listPublished<Partner>('partners', [{ column: 'sort_order' }, { column: 'created_at' }]);
+
+export const getObjectives = () =>
+  listPublished<Objective>('objectives', [{ column: 'sort_order' }, { column: 'created_at' }]);

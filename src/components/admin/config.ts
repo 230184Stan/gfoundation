@@ -128,6 +128,21 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       publishedField,
     ],
   },
+  objectives: {
+    table: 'objectives',
+    title: 'Objectives',
+    hint: 'The Foundation\'s objectives, shown as a numbered list on the About page. The Order number decides the position (10, 20, 30…).',
+    addLabel: 'Add objective',
+    primary: 'title',
+    secondary: 'description',
+    order: [{ column: 'sort_order' }, { column: 'created_at' }],
+    fields: [
+      sortField,
+      { name: 'title', label: 'Objective title', type: 'text', required: true, wide: true },
+      { name: 'description', label: 'Details', type: 'textarea', rows: 6, required: true, wide: true },
+      publishedField,
+    ],
+  },
   partners: {
     table: 'partners',
     title: 'Partners',

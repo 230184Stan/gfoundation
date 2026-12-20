@@ -149,3 +149,11 @@ export const TEAM_GROUP_LABELS: Record<TeamGroup, string> = {
   training: 'Training Committee',
   donation_awareness: 'Donation Drive & Awareness Committee',
 };
+
+export type Objective = {
+  id: string;
+  title: string;
+  description: string;
+  sort_order: number;
+  is_published: boolean;
+};

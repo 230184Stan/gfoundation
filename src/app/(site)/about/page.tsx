@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import TeamCard from '@/components/TeamCard';
-import { getSettings, getTeam } from '@/lib/data';
+import { getObjectives, getSettings, getTeam } from '@/lib/data';
 
 export const revalidate = 60;
 export const metadata: Metadata = { title: 'About Us' };
 
 export default async function AboutPage() {
-  const [{ about }, team] = await Promise.all([getSettings(), getTeam()]);
+  const [{ about }, team, objectives] = await Promise.all([getSettings(), getTeam(), getObjectives()]);
   const executives = team.filter((m) => m.group_name === 'executive');
   const training = team.filter((m) => m.group_name === 'training');
   const donation = team.filter((m) => m.group_name === 'donation_awareness');
@@ -31,6 +31,25 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      {objectives.length > 0 && (
+        <section className="section objectives-section">
+          <div className="container">
+            <h2 className="section-title">Our Objectives</h2>
+            <div className="objectives-grid">
+              {objectives.map((o, i) => (
+                <div className="program-item" key={o.id}>
+                  <div className="program-num">{String(i + 1).padStart(2, '0')}</div>
+                  <div className="program-body">
+                    <h3>{o.title}</h3>
+                    <p>{o.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {executives.length > 0 && (
         <section className="section team-section" id="team">
