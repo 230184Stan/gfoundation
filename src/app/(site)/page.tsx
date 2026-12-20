@@ -1,15 +1,32 @@
 import Link from 'next/link';
 import BannerSlides from '@/components/BannerSlides';
-import { getBanner, getPillars, getSettings } from '@/lib/data';
+import EventCard from '@/components/EventCard';
+import { getBanner, getEvents, getNews, getPillars, getSettings } from '@/lib/data';
+import { longDate } from '@/lib/format';
 
 export const revalidate = 60;
 
+const PREVIEW_COUNT = 3;
+
+/** Plain-text teaser of a news body, cut at a word boundary. */
+function excerpt(body: string, max = 150): string {
+  const text = body.replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  return text.slice(0, max).replace(/\s+\S*$/, '') + '…';
+}
+
 export default async function HomePage() {
-  const [{ home }, pillars, banner] = await Promise.all([
+  const [{ home }, pillars, banner, { upcoming, past }, news] = await Promise.all([
     getSettings(),
     getPillars(),
     getBanner('home'),
+    getEvents(),
+    getNews(),
   ]);
+  // Show upcoming events; if there are none, show the most recent past ones instead.
+  const showingUpcoming = upcoming.length > 0;
+  const eventPreview = (showingUpcoming ? upcoming : past).slice(0, PREVIEW_COUNT);
+  const newsPreview = news.slice(0, PREVIEW_COUNT);
   const titleLines = home.title.split('\n');
 
   return (
@@ -45,6 +62,50 @@ export default async function HomePage() {
                   <p>{p.description}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {eventPreview.length > 0 && (
+        <section className="section events-section">
+          <div className="container">
+            <h2 className="section-title">{showingUpcoming ? 'Upcoming Events' : 'Recent Events'}</h2>
+            <div className="events-grid">
+              {eventPreview.map((e) => (
+                <EventCard key={e.id} event={e} past={!showingUpcoming} compact />
+              ))}
+            </div>
+            <div className="center preview-more">
+              <Link href="/programs" className="btn btn-primary">View All Programs &amp; Events</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {newsPreview.length > 0 && (
+        <section className="section home-news-section">
+          <div className="container">
+            <h2 className="section-title">Latest News</h2>
+            <div className="home-news-grid">
+              {newsPreview.map((n) => {
+                const img = n.image_urls?.[0] || n.image_url;
+                return (
+                  <Link href="/news" className="home-news-card" key={n.id}>
+                    {img && <img src={img} alt="" className="home-news-img" loading="lazy" />}
+                    <div className="home-news-body">
+                      <span className="news-tag">{n.tag}</span>
+                      <span className="news-date">{n.date_label || longDate(n.published_on)}</span>
+                      <h3 className="news-title">{n.title}</h3>
+                      <p>{excerpt(n.body)}</p>
+                      <span className="home-news-more">Read more &rarr;</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+            <div className="center preview-more">
+              <Link href="/news" className="btn btn-primary">View All News</Link>
             </div>
           </div>
         </section>
