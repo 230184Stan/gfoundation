@@ -5,18 +5,22 @@ import Link from 'next/link';
 import ResourceManager from './ResourceManager';
 import SettingsEditor from './SettingsEditor';
 import MessagesManager from './MessagesManager';
+import BannerManager from './BannerManager';
 import SignOutButton from './SignOutButton';
 import { RESOURCES } from './config';
 import { createBrowserSupabase } from '@/lib/supabase/client';
 
-type TabId = 'settings' | 'pillars' | 'programs' | 'events' | 'news' | 'team' | 'messages';
+type TabId = 'settings' | 'banners' | 'pillars' | 'programs' | 'events' | 'news' | 'objectives' | 'partners' | 'team' | 'messages';
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'settings', label: 'Site text' },
+  { id: 'banners', label: 'Banners' },
   { id: 'pillars', label: 'Home cards' },
   { id: 'programs', label: 'Programs' },
   { id: 'events', label: 'Events' },
   { id: 'news', label: 'News' },
+  { id: 'objectives', label: 'Objectives' },
+  { id: 'partners', label: 'Partners' },
   { id: 'team', label: 'Team' },
   { id: 'messages', label: 'Messages' },
 ];
@@ -68,8 +72,11 @@ export default function AdminApp({ email }: { email: string }) {
 
       <main className="admin-main">
         {tab === 'settings' && <SettingsEditor />}
+        {tab === 'banners' && <BannerManager />}
         {tab === 'messages' && <MessagesManager onUnreadChange={onUnread} />}
-        {tab !== 'settings' && tab !== 'messages' && <ResourceManager config={RESOURCES[tab]} />}
+        {tab !== 'settings' && tab !== 'banners' && tab !== 'messages' && (
+          <ResourceManager config={RESOURCES[tab]} />
+        )}
       </main>
     </div>
   );

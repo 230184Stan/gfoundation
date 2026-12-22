@@ -2,7 +2,7 @@ import { createPublicClient } from './supabase/public';
 import { DEFAULT_SETTINGS } from './defaults';
 import { todayInPNG } from './format';
 import type {
-  EventRow, NewsRow, Pillar, Program, SiteSettings, TeamMember,
+  BannerImage, BannerPage, EventRow, NewsRow, Objective, Partner, Pillar, PageBannerText, Program, SiteSettings, TeamMember,
 } from './types';
 
 type Order = { column: string; ascending?: boolean };
@@ -54,12 +54,59 @@ export const getNews = () =>
 export const getTeam = () =>
   listPublished<TeamMember>('team_members', [{ column: 'sort_order' }, { column: 'created_at' }]);
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export async function getTeamMember(id: string): Promise<TeamMember | null> {
+  if (!UUID.test(id)) return null;
+  const supabase = createPublicClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('team_members')
+    .select('*')
+    .eq('id', id)
+    .eq('is_published', true)
+    .maybeSingle();
+  if (error) {
+    console.error('[data] failed to load team member:', error.message);
+    return null;
+  }
+  return (data as TeamMember | null) ?? null;
+}
+
 /** Upcoming = today or later (soonest first). Past = earlier (most recent first). */
 export async function getEvents(): Promise<{ upcoming: EventRow[]; past: EventRow[] }> {
   const all = await listPublished<EventRow>('events', [{ column: 'event_date' }]);
   const today = todayInPNG();
+  // A multi-day program stays "upcoming" until its last day has passed.
+  const lastDay = (e: EventRow) => (e.end_date && e.end_date > e.event_date ? e.end_date : e.event_date);
   return {
-    upcoming: all.filter((e) => e.event_date >= today),
-    past: all.filter((e) => e.event_date < today).reverse(),
+    upcoming: all.filter((e) => lastDay(e) >= today),
+    past: all.filter((e) => lastDay(e) < today).reverse(),
   };
 }
+
+/** Every banner slideshow changes slide every 10 seconds. */
+const BANNER_SECONDS = 10;
+
+export const getBannerImages = () =>
+  listPublished<BannerImage>('banner_images', [{ column: 'sort_order' }, { column: 'created_at' }]);
+
+/** Slideshow images, seconds-per-slide and (for inner pages) the banner wording for one page. */
+export async function getBanner(page: BannerPage): Promise<{
+  images: string[];
+  interval: number;
+  text: PageBannerText | null;
+}> {
+  const [settings, rows] = await Promise.all([getSettings(), getBannerImages()]);
+  return {
+    images: rows.filter((r) => r.page_key === page).map((r) => r.image_url),
+    interval: BANNER_SECONDS,
+    text: page === 'home' ? null : settings[`banner_${page}` as const],
+  };
+}
+
+export const getPartners = () =>
+  listPublished<Partner>('partners', [{ column: 'sort_order' }, { column: 'created_at' }]);
+
+export const getObjectives = () =>
+  listPublished<Objective>('objectives', [{ column: 'sort_order' }, { column: 'created_at' }]);

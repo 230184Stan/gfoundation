@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { createBrowserSupabase } from '@/lib/supabase/client';
 import type { Field } from './config';
 
-export type Value = string | number | boolean | null;
+export type Value = string | number | boolean | string[] | null;
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
@@ -59,6 +59,75 @@ function ImageInput({
   );
 }
 
+function ImagesInput({
+  value, onChange, folder,
+}: { value: string[]; onChange: (v: string[]) => void; folder: string }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function upload(files: File[]) {
+    setError('');
+    setBusy(true);
+    const supabase = createBrowserSupabase();
+    const added: string[] = [];
+    const problems: string[] = [];
+    let seq = 0;
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) { problems.push(`${file.name}: not an image`); continue; }
+      if (file.size > MAX_IMAGE_BYTES) { problems.push(`${file.name}: larger than 5 MB`); continue; }
+      const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+      const path = `${folder}/${Date.now()}-${seq++}-${safe}`;
+      const { error: upErr } = await supabase.storage.from('media').upload(path, file, {
+        contentType: file.type,
+      });
+      if (upErr) { problems.push(`${file.name}: ${upErr.message}`); continue; }
+      added.push(supabase.storage.from('media').getPublicUrl(path).data.publicUrl);
+    }
+    if (added.length) onChange([...value, ...added]);
+    if (problems.length) setError(`Could not add: ${problems.join('; ')}`);
+    setBusy(false);
+  }
+
+  function move(i: number, dir: -1 | 1) {
+    const next = [...value];
+    [next[i], next[i + dir]] = [next[i + dir], next[i]];
+    onChange(next);
+  }
+
+  return (
+    <div>
+      {value.length > 0 && (
+        <div className="gallery-edit">
+          {value.map((url, i) => (
+            <div className="gallery-edit-item" key={url}>
+              <img src={url} alt={`Photo ${i + 1}`} />
+              <div className="gallery-edit-actions">
+                <button type="button" className="btn btn-ghost small" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move earlier">←</button>
+                <button type="button" className="btn btn-ghost small" disabled={i === value.length - 1} onClick={() => move(i, 1)} aria-label="Move later">→</button>
+                <button type="button" className="btn btn-danger small" onClick={() => onChange(value.filter((_, j) => j !== i))}>Remove</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <input
+        type="file"
+        accept="image/*"
+        multiple
+        disabled={busy}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = '';
+          if (files.length) void upload(files);
+        }}
+      />
+      {busy && <p className="help">Uploading…</p>}
+      {error && <p className="help" style={{ color: '#b3261e' }}>{error}</p>}
+      <p className="help">Photos are saved with the item when you press Save.</p>
+    </div>
+  );
+}
+
 export default function FieldInput({
   field, value, onChange, imageFolder = 'misc',
 }: {
@@ -69,7 +138,7 @@ export default function FieldInput({
 }) {
   const id = useId();
   const set = (v: Value) => onChange(field.name, v);
-  const str = value == null ? '' : String(value);
+  const str = value == null || Array.isArray(value) ? '' : String(value);
   const cls = `field${field.wide ? ' wide' : ''}${field.type === 'checkbox' ? ' check wide' : ''}`;
 
   return (
@@ -89,6 +158,8 @@ export default function FieldInput({
             <select id={id} required={field.required} value={str} onChange={(e) => set(e.target.value)}>
               {field.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
+          ) : field.type === 'images' ? (
+            <ImagesInput value={Array.isArray(value) ? value : []} onChange={(v) => set(v)} folder={imageFolder} />
           ) : field.type === 'image' ? (
             <ImageInput value={str} onChange={(v) => set(v)} folder={imageFolder} />
           ) : (

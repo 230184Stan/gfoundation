@@ -65,7 +65,7 @@ create table if not exists public.events (
   description  text not null default '',
   event_date   date not null,
   badge        text not null default 'workshop'
-               check (badge in ('workshop','outreach','seminar','donation','launch','service','training')),
+               check (badge in ('workshop','outreach','seminar','donation','launch','service','training','awareness','meeting')),
   location     text,
   time_label   text,          -- e.g. "9:00 AM – 4:00 PM"
   outcome      text,          -- shown on past events, e.g. "Successfully launched"
@@ -92,11 +92,29 @@ create table if not exists public.team_members (
   name         text not null,
   role         text not null,
   photo_url    text,
-  group_name   text not null default 'executive' check (group_name in ('executive','training')),
+  group_name   text not null default 'executive' check (group_name in ('executive','training','donation_awareness')),
   sort_order   int  not null default 0,
   is_published boolean not null default true,
   created_at   timestamptz not null default now()
 );
+
+alter table public.objectives add column if not exists image_urls text[] not null default '{}';
+
+alter table public.events add column if not exists end_date     date;
+alter table public.events add column if not exists stakeholders text;
+
+alter table public.team_members add column if not exists bio           text;
+alter table public.team_members add column if not exists expertise     text;
+alter table public.team_members add column if not exists contact_email text;
+alter table public.team_members add column if not exists link_url      text;
+
+alter table public.pillars add column if not exists icon_url text;
+
+alter table public.news add column if not exists image_urls text[] not null default '{}';
+
+-- Photo galleries (programs and events). Re-runnable on existing databases.
+alter table public.programs add column if not exists image_urls text[] not null default '{}';
+alter table public.events   add column if not exists image_urls text[] not null default '{}';
 
 -- Public can read published rows; only admins can write.
 do $$
@@ -114,6 +132,70 @@ begin
     execute format('create policy "admin delete" on public.%I for delete using (public.is_admin())', t);
   end loop;
 end $$;
+
+-- ---------- Banner slideshow images (one set per page) ----------
+create table if not exists public.banner_images (
+  id           uuid primary key default gen_random_uuid(),
+  page_key     text not null check (page_key in ('home','about','programs','news','contact')),
+  image_url    text not null,
+  sort_order   int  not null default 0,
+  is_published boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+create index if not exists banner_images_page_idx on public.banner_images (page_key, sort_order);
+
+alter table public.banner_images enable row level security;
+drop policy if exists "read published" on public.banner_images;
+drop policy if exists "admin insert"   on public.banner_images;
+drop policy if exists "admin update"   on public.banner_images;
+drop policy if exists "admin delete"   on public.banner_images;
+create policy "read published" on public.banner_images for select using (is_published or public.is_admin());
+create policy "admin insert"   on public.banner_images for insert with check (public.is_admin());
+create policy "admin update"   on public.banner_images for update using (public.is_admin()) with check (public.is_admin());
+create policy "admin delete"   on public.banner_images for delete using (public.is_admin());
+
+-- ---------- Partners (people and organizations) ----------
+create table if not exists public.partners (
+  id           uuid primary key default gen_random_uuid(),
+  name         text not null,
+  kind         text not null default 'organization' check (kind in ('organization','individual')),
+  about        text,
+  logo_url     text,
+  website_url  text,
+  sort_order   int  not null default 0,
+  is_published boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+
+alter table public.partners enable row level security;
+drop policy if exists "read published" on public.partners;
+drop policy if exists "admin insert"   on public.partners;
+drop policy if exists "admin update"   on public.partners;
+drop policy if exists "admin delete"   on public.partners;
+create policy "read published" on public.partners for select using (is_published or public.is_admin());
+create policy "admin insert"   on public.partners for insert with check (public.is_admin());
+create policy "admin update"   on public.partners for update using (public.is_admin()) with check (public.is_admin());
+create policy "admin delete"   on public.partners for delete using (public.is_admin());
+
+-- ---------- Foundation objectives ----------
+create table if not exists public.objectives (
+  id           uuid primary key default gen_random_uuid(),
+  title        text not null,
+  description  text not null default '',
+  sort_order   int  not null default 0,
+  is_published boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+
+alter table public.objectives enable row level security;
+drop policy if exists "read published" on public.objectives;
+drop policy if exists "admin insert"   on public.objectives;
+drop policy if exists "admin update"   on public.objectives;
+drop policy if exists "admin delete"   on public.objectives;
+create policy "read published" on public.objectives for select using (is_published or public.is_admin());
+create policy "admin insert"   on public.objectives for insert with check (public.is_admin());
+create policy "admin update"   on public.objectives for update using (public.is_admin()) with check (public.is_admin());
+create policy "admin delete"   on public.objectives for delete using (public.is_admin());
 
 -- ---------- Contact-form messages ----------
 create table if not exists public.messages (
